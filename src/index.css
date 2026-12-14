@@ -1,38 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* Brand navy */
-  --color-navy-950: #061a2c;
-  --color-navy-900: #0a2944;
-  --color-navy-800: #0e3556;
-  --color-navy-700: #13456b;
-  --color-navy-600: #1a567f;
+  /* Precision Slate-Navy */
+  --color-navy-950: #091524;
+  --color-navy-900: #0f1f33;
+  --color-navy-800: #172d47;
+  --color-navy-700: #203d5e;
+  --color-navy-600: #2b4f78;
 
-  /* Accent blue */
-  --color-brand-50: #f0f7fd;
-  --color-brand-100: #dcecfa;
-  --color-brand-200: #b9d8f4;
-  --color-brand-300: #8bbeec;
-  --color-brand-400: #4c9be2;
-  --color-brand-500: #1677d2;
-  --color-brand-600: #1163b2;
-  --color-brand-700: #0d4e8c;
-  --color-brand-800: #0e406f;
-  --color-brand-900: #11365a;
+  /* Minimal Sapphire Accent (checked >= 4.5:1) */
+  --color-brand-50: #f1f5fa;
+  --color-brand-100: #e1eaf5;
+  --color-brand-200: #c3d6ec;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #3b82d6;
+  --color-brand-500: #0f5bb5;
+  --color-brand-600: #0b4894;
+  --color-brand-700: #083975;
+  --color-brand-800: #092f5e;
+  --color-brand-900: #0b2447;
 
   /* Neutrals */
-  --color-surface: #f6f8fb;
-  --color-surface-2: #eef3f8;
-  --color-line: #e2e8f0;
+  --color-surface: #f6f7f9;
+  --color-surface-2: #edf0f4;
+  --color-line: #e2e6ed;
+  --color-ink: #0f1f33;
+  --color-ink-2: #334155;
+  --color-ink-muted: #525e6e;
 
-  --animate-fade-up: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
 
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -44,11 +47,17 @@
 @layer base {
   html {
     background-color: #ffffff;
-    color: var(--color-slate-600);
+    color: var(--color-ink-2);
     scroll-behavior: smooth;
-    scroll-padding-top: 6.5rem;
+    scroll-padding-top: 5rem;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 7.5rem;
+    }
   }
 
   body {
@@ -57,6 +66,8 @@
     overflow-x: clip;
     background-color: #ffffff;
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -88,29 +99,50 @@
 
 @layer components {
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em];
+    @apply text-xs font-semibold uppercase tracking-[0.12em];
   }
 
   .field-label {
-    @apply mb-1.5 block text-[13px] font-medium text-slate-700;
+    @apply mb-1.5 block text-sm font-medium text-navy-900;
   }
 
+  /* 16px base prevents iOS Safari auto-zoom on focus; 44px min height satisfies touch targets */
   .field-control {
-    @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors duration-150 placeholder:text-slate-400;
+    @apply block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 transition-colors duration-150 placeholder:text-slate-500 sm:text-[15px];
   }
 
   .field-control:focus {
     border-color: var(--color-brand-500);
     outline: none;
-    box-shadow: 0 0 0 4px rgb(22 119 210 / 0.12);
+    box-shadow: 0 0 0 3px rgb(15 91 181 / 0.14);
   }
 }
 
-@utility engineering-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
+/* Subtle Liquid Glass surface reserved strictly for floating navigation and overlays */
+.glass-nav {
+  background-color: rgb(255 255 255 / 0.92);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-nav {
+    background-color: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-line: #cbd5e1;
+    --color-ink-2: #1e293b;
+    --color-ink-muted: #334155;
+  }
+
+  .glass-nav {
+    background-color: #ffffff;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

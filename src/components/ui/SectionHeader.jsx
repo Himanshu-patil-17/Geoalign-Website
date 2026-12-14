@@ -14,22 +14,20 @@ export default function SectionHeader({
 
   return (
     <div
-      className={`flex flex-col gap-6 ${
+      className={`flex flex-col gap-5 ${
         action ? 'lg:flex-row lg:items-end lg:justify-between' : ''
       } ${className}`}
     >
       <div className={`max-w-2xl ${isCentered ? 'mx-auto text-center' : ''}`}>
         {eyebrow && (
-          <p
-            className={`eyebrow ${isDark ? 'text-brand-300' : 'text-brand-600'}`}
-          >
+          <p className={`eyebrow ${isDark ? 'text-brand-300' : 'text-brand-600'}`}>
             {eyebrow}
           </p>
         )}
 
         <Heading
           id={headingId}
-          className={`mt-3 text-3xl font-semibold leading-[1.15] tracking-[-0.02em] sm:text-4xl lg:text-[40px] ${
+          className={`mt-2.5 text-2xl font-semibold leading-[1.18] tracking-[-0.02em] sm:text-3xl lg:text-[38px] ${
             isDark ? 'text-white' : 'text-navy-900'
           }`}
         >
@@ -38,8 +36,8 @@ export default function SectionHeader({
 
         {description && (
           <p
-            className={`mt-4 text-base leading-7 ${
-              isDark ? 'text-slate-300' : 'text-slate-600'
+            className={`mt-3 text-[15px] leading-7 sm:text-base ${
+              isDark ? 'text-slate-300' : 'text-ink-2'
             } ${isCentered ? 'mx-auto' : ''}`}
           >
             {description}

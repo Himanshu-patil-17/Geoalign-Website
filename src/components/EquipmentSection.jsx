@@ -8,61 +8,52 @@ export default function EquipmentSection({ onRequestQuote }) {
   return (
     <Section
       id="equipment"
-      tone="surface"
+      tone="white"
       aria-labelledby="equipment-heading"
-      className="border-t border-line"
+      className="border-b border-line"
     >
       <SectionHeader
+        align="center"
         eyebrow="Equipment and technology"
         headingId="equipment-heading"
-        title="Advanced technology. Reliable measurement."
-        description="Portable metrology systems and on-site analysis tools selected for accuracy, repeatability and fast deployment."
-        action={
-          <Button variant="outline" onClick={() => onRequestQuote?.()}>
-            Request a quote
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        }
+        title="Measurement equipment and analysis tools."
+        description="Portable FARO systems and shop-floor CAD workstations deployed on-site for tactile probing, 3D scanning, and deviation analysis."
       />
 
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
         {EQUIPMENT_DATA.map((item) => (
           <article
             key={item.id}
-            className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md"
+            className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-200 hover:border-brand-300"
           >
-            <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-navy-900">
+            <div className="aspect-[16/10] w-full shrink-0 overflow-hidden bg-navy-900">
               <img
                 src={item.image}
                 alt={item.imageAlt}
                 loading="lazy"
-                className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] ${
                   item.imagePosition || 'object-center'
                 }`}
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/10 to-transparent"
-              />
-              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-navy-900 shadow-sm backdrop-blur">
-                {item.category}
-              </span>
             </div>
 
-            <div className="flex flex-1 flex-col p-6">
-              <h3 className="text-lg font-semibold leading-snug text-navy-900">
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+              <span className="inline-block w-fit rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-600">
+                {item.category}
+              </span>
+              <h3 className="mt-3 text-lg font-semibold leading-snug text-navy-900">
                 {item.name}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
+              <p className="mt-2 text-sm leading-6 text-ink-2">{item.description}</p>
 
-              <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4">
+              <ul className="mt-5 space-y-2 border-t border-line pt-4">
                 {item.highlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="flex items-start gap-2 text-[13px] leading-5 text-slate-600"
+                    className="flex items-start gap-2 text-[13px] leading-5 text-ink-2"
                   >
                     <Check
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600"
                       aria-hidden="true"
                     />
                     <span>{highlight}</span>
@@ -81,7 +72,7 @@ export default function EquipmentSection({ onRequestQuote }) {
                     })
                   }
                 >
-                  Request this service
+                  Request Equipment Quote
                   <ArrowRight
                     className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
                     aria-hidden="true"

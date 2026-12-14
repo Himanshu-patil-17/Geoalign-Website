@@ -3,7 +3,8 @@ import Container from './Container'
 const TONES = {
   white: 'bg-white',
   surface: 'bg-surface',
-  navy: 'bg-navy-900 text-slate-300',
+  tint: 'bg-brand-50',
+  navy: 'bg-navy-900 text-slate-200',
   transparent: '',
 }
 
@@ -20,7 +21,7 @@ export default function Section({
   return (
     <Tag
       id={id}
-      className={`py-16 sm:py-20 lg:py-24 ${TONES[tone] ?? TONES.white} ${className}`}
+      className={`py-12 sm:py-16 lg:py-20 ${TONES[tone] ?? TONES.white} ${className}`}
       {...props}
     >
       {container ? <Container className={innerClassName}>{children}</Container> : children}

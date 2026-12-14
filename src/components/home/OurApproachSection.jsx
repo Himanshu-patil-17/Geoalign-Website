@@ -6,66 +6,53 @@ const APPROACH_STEPS = [
     number: '01',
     title: 'Requirement discussion',
     description:
-      'Understand the component, inspection requirements and client specifications.',
+      'Review component drawings, tolerances, datum references, and plant specifications.',
   },
   {
     number: '02',
     title: 'Inspection planning',
     description:
-      'Determine the measurement approach, equipment and inspection requirements.',
+      'Select the suitable FARO system, probing or scanning strategy, and on-site schedule.',
   },
   {
     number: '03',
     title: 'On-site measurement',
     description:
-      "Perform the required dimensional inspection at the client's facility.",
+      'Execute tactile probing or 3D scanning directly inside your production facility.',
   },
   {
     number: '04',
     title: 'Results and documentation',
     description:
-      'Share inspection findings and applicable documentation as agreed with the client.',
+      'Deliver dimensional reports, CAD deviation maps, and verification findings as agreed.',
   },
 ]
 
 export default function OurApproachSection() {
   return (
-    <Section aria-labelledby="our-approach-heading" className="border-t border-line">
+    <Section tone="navy" aria-labelledby="our-approach-heading">
       <SectionHeader
+        align="center"
+        tone="dark"
         eyebrow="Our approach"
         headingId="our-approach-heading"
         title="A clear process. Reliable results."
-        description="From understanding your inspection requirements to delivering measurement findings, every step is coordinated around precision and dependable service."
+        description="From drawing review to dimensional reporting, every inspection follows a structured shop-floor workflow."
       />
 
-      <div className="relative mt-12">
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-5 hidden h-px bg-slate-200 lg:block"
-        />
-
-        <ol className="relative grid gap-8 border-l border-slate-200 pl-6 lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:pl-0">
-          {APPROACH_STEPS.map((item) => (
-            <li key={item.number} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[29px] top-2 h-2.5 w-2.5 rounded-full border-2 border-brand-500 bg-white lg:hidden"
-              />
-
-              <div className="flex items-center gap-3">
-                <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-sm font-semibold text-navy-900">
-                  {item.number}
-                </span>
-              </div>
-
-              <h3 className="mt-5 text-base font-semibold leading-snug text-navy-900">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <ol className="mt-8 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+        {APPROACH_STEPS.map((item) => (
+          <li key={item.number} className="border-t border-white/15 pt-5">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-300">
+              Step {item.number}
+            </span>
+            <h3 className="mt-2.5 text-base font-semibold leading-snug text-white">
+              {item.title}
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-slate-300">{item.description}</p>
+          </li>
+        ))}
+      </ol>
     </Section>
   )
 }

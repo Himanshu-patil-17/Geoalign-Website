@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, ChevronRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import Brand from './Brand'
 import Button from './ui/Button'
 import Container from './ui/Container'
@@ -10,9 +10,9 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-navy-950 text-slate-400">
-      <Container className="py-14 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+    <footer className="border-t border-white/10 bg-navy-950 text-slate-300">
+      <Container className="py-12 pb-20 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Link
               to="/"
@@ -22,40 +22,30 @@ export default function Footer() {
               <Brand variant="on-dark" />
             </Link>
 
-            <p className="mt-5 max-w-sm text-sm leading-6 text-slate-400">
-              On-site FARO portable CMM, laser tracker and 3D scanning services for automotive,
-              manufacturing and heavy engineering industries.
+            <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
+              On-site FARO portable CMM, laser tracker, and 3D laser scanning services for
+              automotive, tooling, and heavy engineering plants across India.
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-2">
-              {['FARO CMM', 'Laser Tracker', '3D Scanning', 'Pan India'].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] font-medium text-slate-300"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            <Button to="/contact" variant="on-dark" size="sm" className="mt-6">
-              Request a quote
+            <Button to="/contact" variant="on-dark" size="sm" className="mt-6 w-full sm:w-auto">
+              Request a Quote
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
-              Company
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-300">
+              Quick Links
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3.5 space-y-0.5 text-sm">
               {NAV_LINKS.map((link) => (
                 <li key={link.route}>
                   <Link
                     to={link.route}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-slate-300 transition-colors hover:text-white sm:min-h-9"
                   >
-                    {link.label}
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-300" aria-hidden="true" />
+                    <span>{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -63,17 +53,18 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-300">
               Services
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3.5 space-y-0.5 text-sm">
               {FOOTER_SERVICES.map((item) => (
                 <li key={item.label}>
                   <Link
                     to={`/services#${item.serviceId}`}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-slate-300 transition-colors hover:text-white sm:min-h-9"
                   >
-                    {item.label}
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-300" aria-hidden="true" />
+                    <span>{item.label}</span>
                   </Link>
                 </li>
               ))}
@@ -81,30 +72,22 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
-              Contact
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-300">
+              Contact Details
             </h3>
-            <ul className="mt-4 space-y-3.5 text-sm">
+            <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
                 <div>
-                  <span className="block text-xs text-slate-400">Primary</span>
                   <a
                     href={CONTACT_INFO.primaryPhoneHref}
-                    className="font-medium text-white transition-colors hover:text-brand-300"
+                    className="inline-flex min-h-8 items-center font-medium text-white transition-colors hover:text-brand-200"
                   >
                     {CONTACT_INFO.primaryPhone}
                   </a>
-                </div>
-              </li>
-
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
-                <div>
-                  <span className="block text-xs text-slate-400">Secondary</span>
                   <a
                     href={CONTACT_INFO.secondaryPhoneHref}
-                    className="font-medium text-white transition-colors hover:text-brand-300"
+                    className="flex min-h-8 items-center text-slate-300 transition-colors hover:text-white"
                   >
                     {CONTACT_INFO.secondaryPhone}
                   </a>
@@ -112,44 +95,33 @@ export default function Footer() {
               </li>
 
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
-                <div>
-                  <span className="block text-xs text-slate-400">Email</span>
-                  <a
-                    href={CONTACT_INFO.emailHref}
-                    className="break-all font-medium text-white transition-colors hover:text-brand-300"
-                  >
-                    {CONTACT_INFO.email}
-                  </a>
-                </div>
+                <Mail className="mt-1 h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
+                <a
+                  href={CONTACT_INFO.emailHref}
+                  className="inline-flex min-h-8 items-center break-all font-medium text-white transition-colors hover:text-brand-200"
+                >
+                  {CONTACT_INFO.email}
+                </a>
               </li>
 
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
-                <div>
-                  <span className="block text-xs text-slate-400">Working days</span>
-                  <span className="text-slate-300">{CONTACT_INFO.workingDays}</span>
-                </div>
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
+                <span className="text-slate-300">{CONTACT_INFO.workingDays}</span>
               </li>
 
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
-                <div>
-                  <span className="block text-xs text-slate-400">Coverage</span>
-                  <span className="text-slate-300">{CONTACT_INFO.coverage} · On-site</span>
-                </div>
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
+                <span className="text-slate-300">{CONTACT_INFO.coverage} · On-site</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-2.5 border-t border-white/10 pt-6 text-xs text-slate-300 sm:mt-12 sm:flex-row sm:items-center">
           <p>
-            &copy; {CURRENT_YEAR} {CONTACT_INFO.companyName}. All rights reserved.
+            Copyright &copy; {CURRENT_YEAR} {CONTACT_INFO.companyName}. All rights reserved.
           </p>
-          <p className="text-slate-400">
-            Proprietor: {CONTACT_INFO.owner}
-          </p>
+          <p>Proprietor: {CONTACT_INFO.owner}</p>
         </div>
       </Container>
     </footer>

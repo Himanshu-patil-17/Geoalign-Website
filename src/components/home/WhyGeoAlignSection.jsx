@@ -1,69 +1,37 @@
-import { Globe2, MapPin, ScanLine, Users } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
+import Button from '../ui/Button'
 import Section from '../ui/Section'
-import SectionHeader from '../ui/SectionHeader'
 import faroArmInspectionImg from '../../assets/images/faro-arm-inspection.jpg'
 
 const DIFFERENTIATORS = [
   {
-    icon: MapPin,
-    title: 'On-site inspection',
+    title: 'Zero off-site transport',
     description:
-      'Measurement at client facilities, supporting inspection where the work actually takes place.',
+      'Inspect heavy welding fixtures, dies, and chassis without halting logistics or dismantling lines.',
   },
   {
-    icon: ScanLine,
-    title: 'Advanced equipment',
+    title: 'Portable FARO systems',
     description:
-      'FARO portable measurement systems applied to demanding industrial inspection applications.',
+      'Articulated CMM arms and optical laser trackers brought directly to your bay.',
   },
   {
-    icon: Users,
-    title: 'Engineering expertise',
+    title: 'Shop-floor CAD feedback',
     description:
-      'Support for complex components, welding fixtures, tooling and large assemblies.',
+      'Real-time datum alignment and deviation checks alongside your engineering team.',
   },
   {
-    icon: Globe2,
-    title: 'Pan India coverage',
+    title: 'Pan India deployment',
     description:
-      'On-site metrology service coverage for manufacturing plants across India.',
+      'Supporting automotive, manufacturing, tool & die, and foundry facilities nationwide.',
   },
 ]
 
 export default function WhyGeoAlignSection() {
   return (
-    <Section tone="surface" aria-labelledby="why-geoalign-heading">
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-6">
-          <SectionHeader
-            eyebrow="Why GeoAlign"
-            headingId="why-geoalign-heading"
-            title="Precision that moves with your production."
-            description="GeoAlign delivers on-site dimensional inspection and precision measurement that supports manufacturing quality, engineering accuracy and production reliability."
-          />
-
-          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-slate-200 pt-8 sm:grid-cols-2">
-            {DIFFERENTIATORS.map((item) => {
-              const Icon = item.icon
-              return (
-                <div key={item.title} className="flex gap-3">
-                  <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-brand-600">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-navy-900">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-
-        <div className="lg:col-span-6">
-          <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <Section tone="white" aria-labelledby="why-geoalign-heading" className="border-b border-line">
+      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="order-2 lg:order-1 lg:col-span-6">
+          <figure className="overflow-hidden rounded-xl border border-line bg-white">
             <div className="aspect-[16/11] w-full overflow-hidden bg-navy-900">
               <img
                 src={faroArmInspectionImg}
@@ -72,13 +40,50 @@ export default function WhyGeoAlignSection() {
                 className="h-full w-full object-cover object-[center_45%]"
               />
             </div>
-            <figcaption className="flex items-center justify-between gap-4 border-t border-slate-200 px-4 py-3 text-xs">
-              <span className="font-medium text-navy-900">
-                FARO portable CMM inspection on the production line
+            <figcaption className="flex items-center justify-between gap-4 border-t border-line bg-surface px-4 py-3 text-xs text-navy-900">
+              <span className="font-medium">
+                FARO portable CMM inspection on a robotic welding cell
               </span>
-              <span className="hidden text-slate-500 sm:inline">Shop-floor deployment</span>
+              <span className="hidden text-[11px] font-medium text-ink-muted sm:inline">
+                On-site setup
+              </span>
             </figcaption>
           </figure>
+        </div>
+
+        <div className="order-1 lg:order-2 lg:col-span-6">
+          <p className="eyebrow text-brand-600">Why on-site metrology</p>
+          <h2
+            id="why-geoalign-heading"
+            className="mt-2.5 text-2xl font-semibold leading-[1.18] tracking-[-0.02em] text-navy-900 sm:text-3xl lg:text-[38px]"
+          >
+            Precision that moves with your production.
+          </h2>
+          <p className="mt-4 text-[15px] leading-7 text-ink-2 sm:text-base">
+            Moving oversized tooling to a lab creates downtime and handling risk. We bring
+            portable coordinate measurement directly to the fixture or assembly.
+          </p>
+
+          <dl className="mt-7 grid grid-cols-1 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-2">
+            {DIFFERENTIATORS.map((item) => (
+              <div key={item.title} className="flex items-start gap-2.5">
+                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <div>
+                  <dt className="text-sm font-semibold text-navy-900">{item.title}</dt>
+                  <dd className="mt-1 text-sm leading-6 text-ink-2">{item.description}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-7 sm:mt-8">
+            <Button to="/about" variant="secondary" className="w-full sm:w-auto">
+              More About GeoAlign
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
         </div>
       </div>
     </Section>

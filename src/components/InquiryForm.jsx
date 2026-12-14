@@ -14,8 +14,6 @@ const ENQUIRY_OPTIONS = [
 export default function InquiryForm({
   initialTopic = '',
   idPrefix = 'inquiry',
-  compact = false,
-  showPhone = true,
 }) {
   const enquiryOptions =
     initialTopic && !ENQUIRY_OPTIONS.includes(initialTopic)
@@ -34,9 +32,9 @@ export default function InquiryForm({
     `I would like to request a quotation for: ${selectedService}.`,
     name ? `Name: ${name}` : null,
     company ? `Company: ${company}` : null,
-    phone ? `Contact Number: ${phone}` : null,
+    phone ? `Phone Number: ${phone}` : null,
     city ? `Plant Location: ${city}` : null,
-    notes ? `Requirement Details: ${notes}` : null,
+    notes ? `Inspection Scope: ${notes}` : null,
   ]
     .filter(Boolean)
     .join('\n')
@@ -48,10 +46,10 @@ export default function InquiryForm({
   })
 
   return (
-    <div className={compact ? 'space-y-4' : 'space-y-5'}>
+    <div className="space-y-5">
       <div>
         <label htmlFor={`${idPrefix}-service`} className="field-label">
-          Service or equipment required
+          Service Selection
         </label>
         <select
           id={`${idPrefix}-service`}
@@ -67,10 +65,10 @@ export default function InquiryForm({
         </select>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
         <div>
           <label htmlFor={`${idPrefix}-name`} className="field-label">
-            Your name
+            Name
           </label>
           <input
             id={`${idPrefix}-name`}
@@ -98,26 +96,24 @@ export default function InquiryForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {showPhone && (
-          <div>
-            <label htmlFor={`${idPrefix}-phone`} className="field-label">
-              Phone number
-            </label>
-            <input
-              id={`${idPrefix}-phone`}
-              type="tel"
-              autoComplete="tel"
-              value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              placeholder="+91"
-              className="field-control"
-            />
-          </div>
-        )}
-        <div className={showPhone ? '' : 'sm:col-span-2'}>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+        <div>
+          <label htmlFor={`${idPrefix}-phone`} className="field-label">
+            Phone Number
+          </label>
+          <input
+            id={`${idPrefix}-phone`}
+            type="tel"
+            autoComplete="tel"
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            placeholder="+91"
+            className="field-control"
+          />
+        </div>
+        <div>
           <label htmlFor={`${idPrefix}-city`} className="field-label">
-            Plant location
+            Plant Location
           </label>
           <input
             id={`${idPrefix}-city`}
@@ -132,19 +128,19 @@ export default function InquiryForm({
 
       <div>
         <label htmlFor={`${idPrefix}-notes`} className="field-label">
-          Inspection scope
+          Inspection Scope
         </label>
         <textarea
           id={`${idPrefix}-notes`}
-          rows={compact ? 3 : 4}
+          rows={4}
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
-          placeholder="Component, fixture or assembly details, approximate size and preferred inspection dates."
+          placeholder="Component, fixture, or assembly details, approximate size, and preferred inspection dates."
           className="field-control resize-y"
         />
       </div>
 
-      <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
+      <div className="flex flex-col gap-3 pt-1 sm:flex-row">
         <Button
           href={whatsappHref}
           target="_blank"
@@ -157,15 +153,15 @@ export default function InquiryForm({
         </Button>
         <Button href={emailHref} variant="outline" className="flex-1">
           <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-          Send via email
+          Send via Email
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs text-slate-500">
-        <span>Your details only pre-fill the message — nothing is stored.</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3.5 text-xs text-ink-muted">
+        <span>Your details pre-fill the message directly — nothing is stored.</span>
         <a
           href={CONTACT_INFO.primaryPhoneHref}
-          className="inline-flex items-center gap-1.5 font-semibold text-navy-900 transition-colors hover:text-brand-600"
+          className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-navy-900 transition-colors hover:text-brand-600"
         >
           <Phone className="h-3.5 w-3.5" aria-hidden="true" />
           {CONTACT_INFO.primaryPhone}

@@ -4,33 +4,33 @@ import Container from './ui/Container'
 
 export default function PageHeader({ eyebrow, title, description, breadcrumbLabel }) {
   return (
-    <section className="relative overflow-hidden border-b border-navy-800 bg-navy-900 py-12 text-white sm:py-16 lg:py-20">
-      <div aria-hidden="true" className="engineering-grid absolute inset-0 opacity-70" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-navy-950/70 via-navy-900/30 to-transparent"
-      />
+    <section className="border-b border-line bg-brand-50 py-10 sm:py-14 lg:py-16">
+      <Container>
+        <div className="max-w-3xl text-left">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs text-ink-muted"
+          >
+            <Link
+              to="/"
+              className="inline-flex min-h-9 items-center py-1 transition-colors hover:text-brand-600"
+            >
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
+            <span className="font-medium text-navy-900">{breadcrumbLabel || title}</span>
+          </nav>
 
-      <Container className="relative">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-brand-200">
-          <Link to="/" className="transition-colors hover:text-white">
-            Home
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-brand-300" aria-hidden="true" />
-          <span className="font-medium text-white">{breadcrumbLabel || title}</span>
-        </nav>
+          {eyebrow && <p className="eyebrow font-bold mt-3 text-brand-600">{eyebrow}</p>}
 
-        <div className="mt-6 max-w-3xl">
-          {eyebrow && (
-            <p className="eyebrow text-brand-300">
-              {eyebrow}
-            </p>
-          )}
-          <h1 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-4xl lg:text-[44px]">
+          <h1 className="mt-2 text-[28px] font-semibold leading-[1.14] tracking-[-0.025em] text-navy-900 min-[375px]:text-3xl sm:text-4xl lg:text-[42px]">
             {title}
           </h1>
+
           {description && (
-            <p className="mt-4 text-base leading-7 text-slate-300 sm:text-lg">{description}</p>
+            <p className="mt-3.5 max-w-2xl text-[15px] leading-7 text-ink-2 sm:text-base">
+              {description}
+            </p>
           )}
         </div>
       </Container>

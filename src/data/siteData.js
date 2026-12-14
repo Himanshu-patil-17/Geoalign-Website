@@ -23,10 +23,9 @@ export const HERO_DATA = {
   headingLine1: 'Precision Measurement.',
   headingLine2: 'Engineered Confidence.',
   description:
-    'Advanced FARO CMM inspection, 3D measurement and dimensional verification solutions for automotive, manufacturing and heavy engineering industries.',
-  primaryCta: 'Request a quote',
-  secondaryCta: 'Explore our services',
-  supportingText: 'On-Site Inspection | Pan India Service Coverage',
+    'On-site FARO Portable CMM inspection, 3D laser scanning, and dimensional verification for automotive, manufacturing, and heavy engineering plants.',
+  primaryCta: 'Request a Quote',
+  secondaryCta: 'Explore Services',
   image: heroInspectionImg,
   imageAlt:
     'FARO Portable CMM Arm inspecting an automotive body-in-white assembly on an industrial production line',
@@ -34,11 +33,11 @@ export const HERO_DATA = {
 
 export const ABOUT_DATA = {
   eyebrow: 'Company overview',
-  heading: 'Precision that supports better manufacturing.',
+  heading: 'On-site metrology built around your shop floor.',
   description:
-    'GeoAlign Metrology Services provides specialized on-site measurement, portable CMM inspection, 3D laser scanning and reverse engineering solutions. We help manufacturing and engineering organizations verify dimensional accuracy, inspect complex assemblies and maintain quality standards.',
+    'GeoAlign Metrology Services is an industrial metrology provider delivering on-site dimensional inspection, portable CMM probing, 3D laser scanning, and reverse engineering across India.',
   supportingParagraph:
-    'Supported by experienced metrology engineers and portable FARO measurement systems, our team evaluates components, welding fixtures, checking gauges and heavy assemblies directly within your production environment—minimizing part handling and supporting timely engineering decisions.',
+    'Led by proprietor Shriram Sanjay Kadam, we inspect production tooling, fixtures, gauges, and heavy assemblies directly inside your facility so your engineering team can verify geometry without shipping oversized parts off-site.',
   image: metrologyCadWorkshopImg,
   imageAlt:
     'GeoAlign engineer and FARO Portable CMM Arm inspecting machined fixtures alongside CAD inspection software on the shop floor',
@@ -49,8 +48,12 @@ export const SERVICES_DATA = [
     id: 'fixture-gauge-inspection',
     title: 'Fixture & Gauge Inspection',
     description:
-      'Inspection of robotic welding fixtures, BIW checking fixtures, jigs, gauges and hydraulic clamping fixtures.',
-    focusPoints: ['Welding & BIW checking fixtures', 'Jigs, clamps & datum pins'],
+      'Dimensional verification of production tooling on the shop floor to confirm locating accuracy, clamp repeatability, and datum alignment.',
+    scopeItems: [
+      'Robotic welding fixtures and BIW checking fixtures',
+      'Locating pins, datum pads, NC blocks, and hydraulic or pneumatic clamps',
+      'Jigs, checking gauges, and periodic fixture re-qualification',
+    ],
     image: fixtureInspectionImg,
     imageAlt:
       'FARO Portable CMM Arm probing locating clamps on a yellow and white industrial welding fixture',
@@ -62,11 +65,15 @@ export const SERVICES_DATA = [
     id: 'portable-cmm-inspection',
     title: 'Portable CMM Inspection',
     description:
-      'FARO portable CMM arm inspection, dimensional verification and GD&T measurement.',
-    focusPoints: ['Articulated arm probing', 'GD&T & datum verification'],
+      'Tactile coordinate measurement using articulated FARO Portable CMM Arms directly on machine beds, surface plates, and assembly stations.',
+    scopeItems: [
+      'On-site FARO articulated CMM arm probing',
+      'GD&T evaluation including flatness, perpendicularity, concentricity, and true position',
+      'Datum alignment and dimensional checks for machined parts and sub-assemblies',
+    ],
     image: faroArmInspectionImg,
     imageAlt:
-      'FARO Quantum Portable CMM Arm mounted inside an automated robotic welding cell for dimensional inspection',
+      'FARO Portable CMM Arm mounted inside an automated robotic welding cell for dimensional inspection',
     imagePosition: 'object-[center_48%]',
     whatsappMessage:
       'Hello GeoAlign Metrology Services, I would like to request a quote for Portable CMM Inspection using a FARO Arm.',
@@ -75,8 +82,12 @@ export const SERVICES_DATA = [
     id: '3d-scanning-reverse-engineering',
     title: '3D Scanning & Reverse Engineering',
     description:
-      '3D laser scanning, CAD-to-part comparison and reverse engineering solutions.',
-    focusPoints: ['Point cloud & mesh capture', 'CAD deviation mapping'],
+      'Non-contact 3D laser scanning for complex surfaces, CAD-to-part deviation mapping, and digital reconstruction of existing parts or tooling.',
+    scopeItems: [
+      'High-density 3D laser scanning and point cloud / mesh capture',
+      'CAD-to-part colour deviation analysis against nominal geometry',
+      'Reverse engineering support for legacy dies, tooling, and cast components',
+    ],
     image: scanningReverseImg,
     imageAlt:
       'FARO Portable CMM system paired with CAD inspection software and machined aluminum tooling on a cast-iron surface table',
@@ -88,8 +99,12 @@ export const SERVICES_DATA = [
     id: 'heavy-component-inspection',
     title: 'Heavy Component Inspection',
     description:
-      'Large-volume measurement and geometric inspection of heavy vehicle bodies, chassis and complex assemblies.',
-    focusPoints: ['Vehicle bodies & chassis', 'Large-scale structural assemblies'],
+      'Large-volume measurement using FARO Laser Trackers and portable CMM systems for oversized structures that cannot be moved to a stationary CMM.',
+    scopeItems: [
+      'Heavy vehicle bodies, chassis frames, and structural weldments',
+      'Large machine beds, frames, and multi-station assemblies',
+      'In-place geometric alignment and dimensional checks without dismantling',
+    ],
     image: componentInspectionImg,
     imageAlt:
       'Portable FARO measurement arm positioned on a blue tripod measuring a vehicle body-in-white assembly',
@@ -101,8 +116,12 @@ export const SERVICES_DATA = [
     id: 'quality-dimensional-verification',
     title: 'Quality & Dimensional Verification',
     description:
-      'Dimensional inspection, First Article Inspection and quality documentation capabilities.',
-    focusPoints: ['First Article Inspection', 'Clear dimensional reporting'],
+      'Structured dimensional verification and inspection reporting to support sample sign-off, tooling trials, and production quality reviews.',
+    scopeItems: [
+      'First Article Inspection (FAI) and sample validation',
+      'Structured dimensional reports and GD&T / CAD deviation documentation',
+      'On-site measurement support during tooling trials and line commissioning',
+    ],
     image: qualityVerificationImg,
     imageAlt:
       'Portable laser tracker and metrology laptop inspecting a heavy yellow industrial fixture assembly',
@@ -119,18 +138,16 @@ export const EQUIPMENT_DATA = [
     name: 'FARO Portable CMM Arm',
     quoteSubject: 'FARO Portable CMM Arm Inspection',
     description:
-      'Tactile probing and 3D laser scanning directly on machine beds, welding fixtures and surface plates.',
+      'Articulated coordinate measurement arm for tactile probing and 3D laser scanning directly on machine beds, welding fixtures, and surface plates.',
     highlights: [
-      'Shop-floor fixture & tooling checks',
-      'GD&T & datum verification',
-      'Compact setup in tight bays',
+      'Shop-floor fixture and tooling probing',
+      'GD&T and datum verification',
+      'Compact setup in tight production cells',
     ],
     image: faroArmInspectionImg,
     imageAlt:
       'FARO Portable CMM Arm positioned inside an industrial robotic welding line',
     imagePosition: 'object-[center_44%]',
-    whatsappMessage:
-      'Hello GeoAlign Metrology Services, I would like to learn more about FARO Portable CMM Arm inspection services.',
   },
   {
     id: 'faro-laser-tracker',
@@ -138,18 +155,16 @@ export const EQUIPMENT_DATA = [
     name: 'FARO Laser Tracker',
     quoteSubject: 'FARO Laser Tracker Inspection',
     description:
-      'Long-range dimensional measurement and geometric alignment for heavy frames and large assemblies.',
+      'Long-range optical measurement system for geometric alignment and dimensional inspection of heavy frames and large industrial assemblies.',
     highlights: [
       'Large-volume structural alignment',
-      'Heavy machinery & jig verification',
-      'Rapid on-site oversized inspection',
+      'Heavy machinery and jig verification',
+      'On-site measurement of oversized structures',
     ],
     image: laserTrackerInspectionImg,
     imageAlt:
       'Portable laser tracker on a tripod alongside rugged transport cases and inspection workstation in front of a heavy yellow fixture',
     imagePosition: 'object-[center_10%]',
-    whatsappMessage:
-      'Hello GeoAlign Metrology Services, I would like to learn more about FARO Laser Tracker measurement services.',
   },
   {
     id: 'cad-metrology-workstation',
@@ -157,18 +172,16 @@ export const EQUIPMENT_DATA = [
     name: 'On-Site CAD Workstation',
     quoteSubject: 'CAD-to-Part & GD&T Analysis',
     description:
-      'Real-time datum alignment, GD&T evaluation and CAD-to-part deviation comparison right on the shop floor.',
+      'Shop-floor metrology software for real-time datum alignment, GD&T evaluation, and CAD-to-part deviation comparison.',
     highlights: [
-      'Direct CAD model comparison',
-      'Immediate deviation identification',
-      'Structured inspection reporting',
+      'Direct nominal CAD comparison',
+      'Live CAD deviation mapping',
+      'Structured dimensional reporting',
     ],
     image: metrologyCadWorkshopImg,
     imageAlt:
       'Metrology workstation running CAD comparison software next to a FARO Portable CMM Arm and machined fixtures',
     imagePosition: 'object-[center_80%]',
-    whatsappMessage:
-      'Hello GeoAlign Metrology Services, I would like to enquire about on-site CAD-to-part inspection and dimensional reporting.',
   },
 ]
 
@@ -177,7 +190,9 @@ export const INDUSTRIES_DATA = [
     id: 'automotive',
     name: 'Automotive',
     description:
-      'Dimensional validation for BIW panels, chassis sub-assemblies, welding fixtures and checking gauges.',
+      'On-site dimensional verification across body shops and assembly lines to maintain panel fitment, welding geometry, and fixture repeatability.',
+    applications:
+      'BIW panels, chassis sub-assemblies, robotic welding fixtures, and checking gauges.',
     image: componentInspectionImg,
     imageAlt: 'Automotive body-in-white inspection using a FARO Portable CMM Arm',
     imagePosition: 'object-[center_30%]',
@@ -186,7 +201,9 @@ export const INDUSTRIES_DATA = [
     id: 'heavy-engineering',
     name: 'Heavy Engineering',
     description:
-      'Large-volume geometric measurement and alignment for structural frames, heavy weldments and large assemblies.',
+      'Large-volume optical and portable CMM measurement for oversized fabrications that cannot be shifted to a stationary inspection room.',
+    applications:
+      'Structural frames, heavy weldments, machine beds, and large industrial assemblies.',
     image: laserTrackerInspectionImg,
     imageAlt: 'Laser tracker setup measuring a heavy yellow industrial frame',
     imagePosition: 'object-[center_34%]',
@@ -195,7 +212,9 @@ export const INDUSTRIES_DATA = [
     id: 'manufacturing',
     name: 'Manufacturing',
     description:
-      'In-process dimensional inspection, First Article verification and production quality support.',
+      'Shop-floor dimensional checks and First Article Inspection to verify machined geometry and support production consistency.',
+    applications:
+      'Precision machined components, production jigs, holding fixtures, and batch sample checks.',
     image: metrologyCadWorkshopImg,
     imageAlt: 'Shop-floor metrology inspection of precision machined components',
     imagePosition: 'object-[center_58%]',
@@ -204,7 +223,9 @@ export const INDUSTRIES_DATA = [
     id: 'industrial-automation',
     name: 'Industrial Automation',
     description:
-      'Alignment and positional verification for robotic welding cells, automated assembly lines and transfer tooling.',
+      'Positional and geometric alignment for automated cells and transfer equipment during installation, modification, or maintenance.',
+    applications:
+      'Robotic welding cells, automated assembly stations, transfer lines, and end-of-arm tooling.',
     image: automationInspectionImg,
     imageAlt: 'Robotic welding automation cell undergoing FARO CMM verification',
     imagePosition: 'object-[center_45%]',
@@ -213,7 +234,9 @@ export const INDUSTRIES_DATA = [
     id: 'tool-and-die',
     name: 'Tool & Die',
     description:
-      'Precision measurement of stamping dies, moulds, jigs, pneumatic clamps and custom checking fixtures.',
+      'Surface scanning and tactile probing to verify tooling geometry, clamp positions, and CAD conformity prior to production trials.',
+    applications:
+      'Stamping dies, moulds, locating pins, pneumatic clamps, and custom checking fixtures.',
     image: fixtureInspectionImg,
     imageAlt: 'Precision checking fixture with yellow clamps inspected by portable CMM',
     imagePosition: 'object-[center_44%]',
@@ -222,7 +245,9 @@ export const INDUSTRIES_DATA = [
     id: 'foundry',
     name: 'Foundry',
     description:
-      '3D scanning, casting dimensional checks, machining allowance verification and reverse engineering support.',
+      '3D laser scanning and CAD comparison to evaluate casting profiles, check machining stock allowances, and reconstruct worn tooling.',
+    applications:
+      'Raw and machined castings, pattern verification, machining allowances, and reverse engineering.',
     image: foundryInspectionImg,
     imageAlt: 'Cast and machined metallic components staged on a surface plate for inspection',
     imagePosition: 'object-center',
@@ -233,17 +258,17 @@ export const ONSITE_HIGHLIGHTS = [
   {
     title: 'On-Site Inspection',
     description:
-      'Measurement performed directly on your shop floor, assembly line or fixture bay without halting logistics to ship parts off-site.',
+      'Measurement performed directly on your shop floor, assembly line, or fixture bay without shipping tooling or heavy parts off-site.',
   },
   {
     title: 'Portable Measurement Equipment',
     description:
-      'FARO Portable CMM Arms and Laser Trackers transported directly to your plant with calibrated metrology workstations.',
+      'FARO Portable CMM Arms and Laser Trackers transported directly to your plant alongside shop-floor CAD workstations.',
   },
   {
     title: 'Pan India Service Coverage',
     description:
-      'Supporting automotive OEMs, Tier-1 suppliers, tooling builders and heavy manufacturing facilities across India.',
+      'Supporting automotive, manufacturing, tool & die, foundry, and heavy engineering facilities across India.',
   },
 ]
 
@@ -253,7 +278,7 @@ export const GALLERY_ITEMS = [
     category: 'Automotive Inspection',
     title: 'Body-in-White & Line Measurement',
     caption:
-      'On-site FARO Portable CMM Arm positioned on an automotive assembly line for body-in-white dimensional verification.',
+      'Representative setup showing a FARO Portable CMM Arm positioned beside an automotive assembly line for body-in-white dimensional verification.',
     image: heroInspectionImg,
     imageAlt: 'FARO Portable CMM Arm inspecting a vehicle body-in-white assembly',
     imagePosition: 'object-[55%_48%]',
@@ -263,9 +288,9 @@ export const GALLERY_ITEMS = [
     category: 'Automotive Inspection',
     title: 'Robotic Welding Cell Inspection',
     caption:
-      'FARO Quantum articulated CMM arm deployed between robotic welding stations to verify fixture geometry and datum alignment.',
+      'FARO Portable CMM Arm positioned inside a robotic welding cell to demonstrate fixture geometry and datum alignment checks.',
     image: faroArmInspectionImg,
-    imageAlt: 'FARO Quantum Portable CMM Arm in a robotic welding production cell',
+    imageAlt: 'FARO Portable CMM Arm in a robotic welding production cell',
     imagePosition: 'object-[center_48%]',
   },
   {
@@ -273,7 +298,7 @@ export const GALLERY_ITEMS = [
     category: 'Fixture & Gauge Metrology',
     title: 'Welding & Clamping Fixture Probing',
     caption:
-      'Point-by-point probing of pneumatic clamps, locating pins and datum blocks on an industrial welding fixture.',
+      'Tactile probing setup for pneumatic clamps, locating pins, and datum blocks on an industrial welding fixture.',
     image: fixtureInspectionImg,
     imageAlt: 'Yellow and white welding fixture under FARO CMM arm inspection',
     imagePosition: 'object-[center_32%]',
@@ -283,7 +308,7 @@ export const GALLERY_ITEMS = [
     category: 'Fixture & Gauge Metrology',
     title: 'CAD-to-Part & Fixture Verification',
     caption:
-      'Shop-floor metrology station pairing a FARO Portable CMM Arm with live CAD comparison software for machined aluminum fixtures.',
+      'Shop-floor metrology station pairing a FARO Portable CMM Arm with live CAD comparison software for machined fixtures.',
     image: metrologyCadWorkshopImg,
     imageAlt: 'Metrology workstation with FARO arm and CAD comparison software on shop floor',
     imagePosition: 'object-[center_80%]',
@@ -293,7 +318,7 @@ export const GALLERY_ITEMS = [
     category: 'Heavy & Component Inspection',
     title: 'Large-Volume Laser Tracker Alignment',
     caption:
-      'Portable laser tracker station inspecting heavy structural yellow tooling and multi-axis assembly frames.',
+      'Portable laser tracker setup for inspecting heavy structural tooling and multi-axis assembly frames.',
     image: laserTrackerInspectionImg,
     imageAlt: 'Laser tracker inspecting a large heavy engineering yellow fixture',
     imagePosition: 'object-[center_10%]',
@@ -303,7 +328,7 @@ export const GALLERY_ITEMS = [
     category: 'Heavy & Component Inspection',
     title: 'Tripod CMM Body & Chassis Inspection',
     caption:
-      'Tripod-mounted FARO Portable CMM Arm inspecting vehicle body-in-white panels and structural assemblies directly on the shop floor.',
+      'Tripod-mounted FARO Portable CMM Arm inspecting vehicle body-in-white panels and structural assemblies on the shop floor.',
     image: componentInspectionImg,
     imageAlt: 'Portable FARO measurement arm on a tripod measuring a vehicle body-in-white assembly',
     imagePosition: 'object-[center_36%]',
@@ -316,4 +341,5 @@ export const FOOTER_SERVICES = [
   { label: 'Fixture & Gauge Inspection', serviceId: 'fixture-gauge-inspection' },
   { label: 'Heavy Component Inspection', serviceId: 'heavy-component-inspection' },
   { label: 'Reverse Engineering', serviceId: '3d-scanning-reverse-engineering' },
+  { label: 'Quality & Dimensional Verification', serviceId: 'quality-dimensional-verification' },
 ]

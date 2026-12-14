@@ -14,15 +14,15 @@ export default function Projects() {
   return (
     <>
       <PageHeader
-        eyebrow="Project gallery"
+        eyebrow="Projects & applications"
         breadcrumbLabel="Projects"
         title="Precision in practice."
-        description="Inspection work across automotive welding lines, checking fixtures and heavy engineering bays."
+        description="Illustrative inspection setups showing FARO Portable CMM Arms and Laser Trackers across automotive, fixture, and heavy component workflows."
       />
 
       <ProjectGallery enableFilter onRequestQuote={requestQuote} />
 
-      <CTASection onRequestQuote={requestQuote} />
+      <CTASection onRequestQuote={requestQuote} tone="tint" />
     </>
   )
 }

@@ -20,8 +20,10 @@ export function buildWhatsAppUrl(message) {
 }
 
 export function buildMailtoUrl({ subject, body }) {
-  const params = new URLSearchParams()
-  if (subject) params.set('subject', subject)
-  if (body) params.set('body', body)
-  return `mailto:${CONTACT_INFO.email}?${params.toString()}`
+  const query = []
+  if (subject) query.push(`subject=${encodeURIComponent(subject)}`)
+  if (body) query.push(`body=${encodeURIComponent(body)}`)
+  return query.length
+    ? `mailto:${CONTACT_INFO.email}?${query.join('&')}`
+    : `mailto:${CONTACT_INFO.email}`
 }
